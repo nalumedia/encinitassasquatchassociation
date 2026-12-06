@@ -928,4 +928,132 @@
     io.observe(root);
   });
 
+
+
+  function initHeroSlideshow(root) {
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll(".hero-slide"));
+    const dots = Array.from(root.querySelectorAll(".hero-dots button"));
+    const caption = root.querySelector("figcaption");
+    if (slides.length < 2) return;
+
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const INTERVAL = 5000;
+    let index = 0;
+    let timer = null;
+    let startX = 0;
+    let startY = 0;
+    let lastDx = 0;
+    let dragging = false;
+    let suppressClick = false;
+    let hovering = false;
+
+    function loadSlide(i) {
+      const n = (i + slides.length) % slides.length;
+      const img = slides[n].querySelector("img");
+      if (img && img.dataset.src && !img.getAttribute("src")) {
+        img.src = img.dataset.src;
+      }
+    }
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach((slide, n) => {
+        const on = n === index;
+        slide.classList.toggle("is-active", on);
+        slide.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      dots.forEach((dot, n) => {
+        const on = n === index;
+        dot.classList.toggle("is-active", on);
+        if (on) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      const text = slides[index].getAttribute("data-caption");
+      if (caption && text) caption.textContent = text;
+      loadSlide(index);
+      loadSlide(index + 1);
+    }
+
+    function stop() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      if (reduce || hovering) return;
+      stop();
+      timer = setInterval(() => show(index + 1), INTERVAL);
+    }
+
+    dots.forEach((dot, n) => {
+      dot.addEventListener("click", () => {
+        show(n);
+        start();
+      });
+    });
+
+    root.addEventListener("mouseenter", () => { hovering = true; stop(); });
+    root.addEventListener("mouseleave", () => { hovering = false; start(); });
+
+    function onPointerMove(e) {
+      if (!dragging) return;
+      lastDx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(lastDx) > 12 && Math.abs(lastDx) > Math.abs(dy)) {
+        suppressClick = true;
+      }
+    }
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+      if (Math.abs(lastDx) > 40) {
+        show(index + (lastDx < 0 ? 1 : -1));
+        suppressClick = true;
+      }
+      lastDx = 0;
+      start();
+    }
+
+    root.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.target.closest(".hero-dots")) return;
+      dragging = true;
+      suppressClick = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      lastDx = 0;
+      stop();
+      window.addEventListener("pointermove", onPointerMove);
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+    });
+    root.addEventListener("click", (e) => {
+      if (!suppressClick) return;
+      if (e.target.closest(".hero-dots")) return;
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick = false;
+    }, true);
+
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); start(); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); start(); }
+    });
+    if (!root.hasAttribute("tabindex")) root.setAttribute("tabindex", "0");
+
+    loadSlide(0);
+    loadSlide(1);
+    start();
+  }
+
+  initHeroSlideshow(document.getElementById("hero-slideshow"));
+
+
 })();

@@ -10,11 +10,12 @@
   <meta name="description" content="We celebrate Bigfoot’s love of Encinitas, California. Wander often. Wonder always. Join the Encinitas Sasquatch Association.">
   <link rel="icon" type="image/png" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="/css/styles.css?v=20261206b">
-  <script src="/js/config.js?v=20261206b"></script>
-  <script src="/js/events.js?v=20261206b" defer></script>
-  <script src="/js/festive.js?v=20261206b" defer></script>
-  <script src="/js/main.js?v=20261206b" defer></script>
+    <link rel="stylesheet" href="/css/styles.css?v=20261206c">
+  <link rel="preload" as="image" href="/assets/images/web/hero-slideshow/01-ornament.jpg" fetchpriority="high">
+  <script src="/js/config.js?v=20261206c"></script>
+  <script src="/js/events.js?v=20261206c" defer></script>
+  <script src="/js/festive.js?v=20261206c" defer></script>
+  <script src="/js/main.js?v=20261206c" defer></script>
   <!-- esa-og -->
   <meta property="og:title" content="Encinitas Sasquatch Association · Believe">
   <meta property="og:description" content="We celebrate Bigfoot’s love of Encinitas, California. Wander often. Wonder always. Join the Encinitas Sasquatch Association.">
@@ -54,9 +55,40 @@
           </div>
         </div>
         <div class="hero-art-col">
-          <figure class="hero-art">
-            <img src="/assets/images/web/pride-float-love-equality.jpg" alt="The ESA Pride float, with a Love and Equality sign">
-            <figcaption>From the field · San Diego Pride</figcaption>
+          <figure class="hero-art hero-slideshow" id="hero-slideshow" aria-roledescription="carousel" aria-label="Photos from the field">
+            <div class="hero-slides">
+              <a class="hero-slide is-active" href="/parade-2026" data-caption="From the field · Holiday Parade 2026" aria-hidden="false">
+                <img src="/assets/images/web/hero-slideshow/01-ornament.jpg" alt="The ESA float’s giant lit ornament glowing over the crowd on Coast Highway 101" width="1400" height="1260" fetchpriority="high" decoding="async">
+              </a>
+              <a class="hero-slide" href="/parade-2026" data-caption="From the field · Holiday Parade 2026" aria-hidden="true">
+                <img data-src="/assets/images/web/hero-slideshow/02-squatch.jpg" alt="Squatch riding on the truck, lit up for the Encinitas Holiday Parade" width="1400" height="1260" decoding="async">
+              </a>
+              <a class="hero-slide" href="/parade-2026" data-caption="From the field · Holiday Parade 2026" aria-hidden="true">
+                <img data-src="/assets/images/web/hero-slideshow/03-uncle-willie.jpg" alt="Friends holding a Powered by Uncle Willie sign and glow sticks" width="1400" height="1260" decoding="async">
+              </a>
+              <a class="hero-slide" href="/parade-2026" data-caption="From the field · Holiday Parade 2026" aria-hidden="true">
+                <img data-src="/assets/images/web/hero-slideshow/04-glow-crew.jpg" alt="A family with Believe signs and glow sticks at the Holiday Parade" width="1400" height="1260" decoding="async">
+              </a>
+              <a class="hero-slide" href="/parade-2026" data-caption="From the field · Holiday Parade 2026" aria-hidden="true">
+                <img data-src="/assets/images/web/hero-slideshow/05-bubbles.jpg" alt="Bubbles over Coast Highway 101 as the ESA float rolls by" width="1400" height="1260" decoding="async">
+              </a>
+              <a class="hero-slide" href="/parade-2026" data-caption="From the field · Holiday Parade 2026" aria-hidden="true">
+                <img data-src="/assets/images/web/hero-slideshow/06-lit-up.jpg" alt="A marcher covered in lights on the Encinitas Holiday Parade route" width="1400" height="1260" decoding="async">
+              </a>
+              <div class="hero-slide" data-caption="From the field · San Diego Pride" aria-hidden="true">
+                <img data-src="/assets/images/web/hero-slideshow/07-pride.jpg" alt="The ESA Pride float, with a Love and Equality sign" width="1400" height="1260" decoding="async">
+              </div>
+            </div>
+            <figcaption>From the field · Holiday Parade 2026</figcaption>
+            <div class="hero-dots" role="tablist" aria-label="Choose a photo">
+              <button type="button" class="hero-dot is-active" aria-label="Show photo 1 of 7" aria-current="true"></button>
+              <button type="button" class="hero-dot" aria-label="Show photo 2 of 7"></button>
+              <button type="button" class="hero-dot" aria-label="Show photo 3 of 7"></button>
+              <button type="button" class="hero-dot" aria-label="Show photo 4 of 7"></button>
+              <button type="button" class="hero-dot" aria-label="Show photo 5 of 7"></button>
+              <button type="button" class="hero-dot" aria-label="Show photo 6 of 7"></button>
+              <button type="button" class="hero-dot" aria-label="Show photo 7 of 7"></button>
+            </div>
           </figure>
           <div class="hero-player" id="home-theme-player"></div>
         </div>
