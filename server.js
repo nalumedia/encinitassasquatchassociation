@@ -42,6 +42,7 @@ const MIME = {
   ".map": "application/json",
   ".mp3": "audio/mpeg",
   ".m4a": "audio/mp4",
+  ".mp4": "video/mp4",
   ".ics": "text/calendar; charset=utf-8",
 };
 
@@ -54,6 +55,7 @@ const PRETTY = {
   "/about": "about.html",
   "/rsvp": "rsvp.html",
   "/grow": "grow.html",
+  "/parade-2026": "parade-2026.html",
   "/404": "404.html",
 };
 

@@ -1680,3 +1680,108 @@ body.is-parade-event .parade-crew .rsvp-count {
   .hero-art-col, .hero-player, .theme-hero { width: 100%; }
   .hero-art { min-height: 0; }
 }
+
+/* ——— Holiday Parade 2026 recap page (/parade-2026) ——— */
+body.is-recap { background: #171513; color: var(--paper); }
+body.is-recap main a:not(.btn) { color: var(--sun); }
+body.is-recap .btn-sea { color: var(--paper) !important; }
+body.is-recap .btn-sun { color: var(--ink) !important; }
+.recap-ghost { background: transparent; color: var(--paper) !important; border: 1px solid rgba(247, 241, 230, 0.6); }
+.recap-ghost:hover { background: var(--paper); color: var(--ink) !important; }
+.recap-hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 42, 157, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(242, 184, 75, 0.16), transparent 42%),
+    #171513;
+  padding: 120px 0 56px;
+}
+.recap-hero .pk-lights { height: 110px; }
+.recap-hero .wrap {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center;
+}
+.recap-hero h1 { color: var(--paper); font-size: clamp(2.6rem, 6.4vw, 4.8rem); margin: 0 0 0.1em; }
+.recap-hero .pk-lit { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 22px; }
+.recap-hero .lede { font-size: 1.15rem; color: rgba(247, 241, 230, 0.9); max-width: 34em; margin: 0 0 26px; }
+.recap-hero-photo {
+  margin: 0; position: relative;
+  border-radius: 24px; overflow: hidden;
+  border: 2px solid #FF2A9D;
+  box-shadow: 0 0 0 6px rgba(255, 42, 157, 0.14), 0 24px 60px rgba(0, 0, 0, 0.5);
+  transform: rotate(1.2deg);
+}
+.recap-hero-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.recap-hero-photo figcaption {
+  position: absolute; left: 14px; bottom: 12px;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  background: rgba(23, 21, 19, 0.75); color: var(--sun); padding: 6px 10px; border-radius: 999px;
+}
+.recap-facts {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.recap-facts li {
+  background: rgba(247, 241, 230, 0.06);
+  border: 1px solid rgba(247, 241, 230, 0.14);
+  border-radius: 18px; padding: 18px 20px;
+}
+.recap-facts .pk-kicker { display: block; margin-bottom: 6px; }
+.recap-facts strong { display: block; font-family: var(--display); font-size: 1.35rem; color: var(--paper); line-height: 1.15; }
+.recap-facts span.sub { color: rgba(247, 241, 230, 0.7); font-size: 0.95rem; }
+.recap-section { padding: 56px 0; position: relative; }
+.recap-section h2 { color: var(--paper); }
+.recap-section .meta { color: rgba(247, 241, 230, 0.65); }
+.recap-story p { color: rgba(247, 241, 230, 0.88); font-size: 1.1rem; max-width: 40em; }
+.recap-camo { margin: 0; height: 90px; }
+.recap-camo.pk-camo { margin: 0; }
+.recap-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 820px; }
+.recap-videos.single { grid-template-columns: minmax(0, 520px); }
+.recap-videos figure { margin: 0; }
+.recap-videos video {
+  width: 100%; display: block; border-radius: 20px; background: #000;
+  border: 2px solid rgba(242, 184, 75, 0.6);
+  aspect-ratio: var(--ar, 9 / 16); object-fit: cover; max-height: 78vh;
+}
+.recap-videos figcaption { font-size: 0.85rem; color: rgba(247, 241, 230, 0.65); margin-top: 8px; }
+.recap-gallery { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.recap-gallery img { border-radius: 14px; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 0.25s ease, filter 0.25s ease; }
+.recap-gallery .gallery-item:hover img { transform: scale(1.03); filter: brightness(1.08); }
+.recap-gallery figure.wide { grid-column: span 2; grid-row: span 2; }
+.recap-gallery figure.wide img { aspect-ratio: 1 / 1; height: 100%; }
+.recap-follow {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  border: 2px dashed rgba(242, 184, 75, 0.5); border-radius: 24px; padding: 28px 32px;
+}
+.recap-follow h2 { margin: 0 0 4px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.recap-follow p { margin: 0; color: rgba(247, 241, 230, 0.8); }
+body.is-recap .join-band { background: var(--coral); }
+body.is-recap .join-band p { color: #fde3dc; }
+/* Home + event page links to the recap */
+.recap-banner {
+  width: min(1280px, calc(100% - 40px)); margin: 24px auto 0;
+  display: grid; grid-template-columns: 300px 1fr; align-items: center; gap: 28px;
+  background: #171513; color: var(--paper); border-radius: 28px; overflow: hidden;
+  border: 2px solid #FF2A9D; position: relative;
+  box-shadow: 0 0 0 5px rgba(255, 42, 157, 0.12);
+}
+.recap-banner img { width: 100%; height: 100%; min-height: 200px; object-fit: cover; }
+.recap-banner .recap-banner-copy { padding: 24px 28px 24px 0; }
+.recap-banner h2 { color: var(--paper); margin: 0 0 6px; font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.recap-banner p { color: rgba(247, 241, 230, 0.85); margin: 0 0 16px; }
+@media (max-width: 900px) {
+  .recap-hero { padding: 96px 0 40px; }
+  .recap-hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .recap-hero-photo { transform: none; }
+  .recap-facts { grid-template-columns: 1fr; }
+  .recap-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .recap-videos { grid-template-columns: 1fr; }
+  .recap-banner { grid-template-columns: 1fr; gap: 0; }
+  .recap-banner img { max-height: 220px; }
+  .recap-banner .recap-banner-copy { padding: 20px 22px 24px; }
+  .recap-follow { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recap-gallery img { transition: none; }
+  .recap-hero-photo { transform: none; }
+}

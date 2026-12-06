@@ -44,6 +44,7 @@
           <div class="eyebrow" style="color:var(--sun);">Explore</div>
           <p><a href="/events">Event history</a><br>
           <a href="/upcoming">Upcoming events</a><br>
+          <a href="/parade-2026">Parade 2026 recap</a><br>
           <a href="/about">About</a><br>
           <a href="/shop">Shop</a><br>
           <a href="/join">Join the ESA</a><br>
@@ -384,6 +385,7 @@
             ${ev.subhead ? `<p class="typewriter parade-event-subhead">${ESA.escapeHtml(ev.subhead)}</p>` : ""}
             ${festive.whenWhereHtml()}
             <div class="btn-row">
+              ${ev.isUpcoming ? "" : `<a class="btn btn-sun" href="/parade-2026">See the parade recap</a>`}
               ${cta}
             </div>
             ${partners}
@@ -780,6 +782,8 @@
     }, { rootMargin: "120px 0px", threshold: 0.05 });
     films.forEach((el) => io.observe(el));
   }
+
+  window.ESA_initLightbox = function (items, name) { initLightbox(items, name); };
 
   function initLightbox(items, eventName) {
     let box = document.getElementById("lightbox");

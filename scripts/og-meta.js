@@ -115,6 +115,12 @@ const STATIC = {
     path: "/grow",
     image: "/og/grow.png",
   },
+  "/parade-2026": {
+    title: "10th Holiday Parade recap · Encinitas Sasquatch Association",
+    description: "Thanks for coming out and getting lit. Photos and clips from the ESA's 10th Encinitas Holiday Parade, December 5, 2026, on South Coast Highway 101.",
+    path: "/parade-2026",
+    image: "/og/parade-2026.jpg",
+  },
   "/404": {
     title: "Trail went cold · Encinitas Sasquatch Association",
     description: "That page could not be found.",
