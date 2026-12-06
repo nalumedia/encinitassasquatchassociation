@@ -379,6 +379,7 @@
                 <p>${ESA.escapeHtml(ev.summary)}</p>
                 ${ev.isUpcoming ? `<span class="pill pill-sun">Upcoming</span>` : `<span class="${ESA.typeClass(ev.type)}">${ESA.escapeHtml(ev.type)}</span>`}
                 ${count}
+                ${ev.recapPath ? `<a class="tl-watch" href="${ESA.escapeHtml(ev.recapPath)}#city-of-encinitas">Watch the video</a>` : ""}
               </div>
               ${filmstripHtml(ev)}
             </div>
@@ -432,6 +433,7 @@
             ${festive.whenWhereHtml()}
             <div class="btn-row">
               ${ev.isUpcoming ? "" : `<a class="btn btn-sun" href="/parade-2026">See the parade recap</a>`}
+              ${ev.recapPath ? `<a class="btn btn-ghost" href="${ESA.escapeHtml(ev.recapPath)}#city-of-encinitas">Watch the video</a>` : ""}
               ${cta}
             </div>
             ${partners}
@@ -1055,5 +1057,48 @@
 
   initHeroSlideshow(document.getElementById("hero-slideshow"));
 
+  function initCoePlayers() {
+    document.querySelectorAll("[data-coe-player]").forEach((root) => {
+      const video = root.querySelector("video");
+      const btn = root.querySelector(".coe-play");
+      if (!video || !btn) return;
+
+      const showOverlay = () => {
+        root.classList.remove("is-playing");
+        btn.removeAttribute("hidden");
+        btn.setAttribute("aria-hidden", "false");
+      };
+      const hideOverlay = () => {
+        root.classList.add("is-playing");
+        btn.setAttribute("hidden", "");
+        btn.setAttribute("aria-hidden", "true");
+      };
+
+      const playWithSound = async () => {
+        video.muted = false;
+        video.setAttribute("controls", "");
+        root.classList.add("has-started");
+        try {
+          await video.play();
+          hideOverlay();
+        } catch (err) {
+          showOverlay();
+        }
+      };
+
+      btn.addEventListener("click", playWithSound);
+      video.addEventListener("play", hideOverlay);
+      video.addEventListener("pause", () => {
+        if (!video.ended) showOverlay();
+      });
+      video.addEventListener("ended", () => {
+        video.removeAttribute("controls");
+        try { video.currentTime = 0; } catch (err) {}
+        showOverlay();
+      });
+    });
+  }
+
+  initCoePlayers();
 
 })();

@@ -37,6 +37,13 @@ function ogBlock(meta) {
   const url = canonicalUrl(meta.path);
   const image = absoluteImage(meta.image);
   const type = meta.type || "website";
+  const video = meta.video
+    ? `
+  <meta property="og:video" content="${esc(absoluteImage(meta.video))}">
+  <meta property="og:video:type" content="${esc(meta.videoType || "video/mp4")}">
+  <meta property="og:video:width" content="${esc(meta.videoWidth || 720)}">
+  <meta property="og:video:height" content="${esc(meta.videoHeight || 1280)}">`
+    : "";
   return `  <!-- esa-og -->
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -44,7 +51,7 @@ function ogBlock(meta) {
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="${esc(url)}">
-  <meta property="og:type" content="${esc(type)}">
+  <meta property="og:type" content="${esc(type)}">${video}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@encintassquatch">
   <meta name="twitter:title" content="${esc(title)}">
@@ -117,9 +124,12 @@ const STATIC = {
   },
   "/parade-2026": {
     title: "10th Holiday Parade recap · Encinitas Sasquatch Association",
-    description: "Thanks for coming out and getting lit. Photos and clips from the ESA's 10th Encinitas Holiday Parade, December 5, 2026, on South Coast Highway 101.",
+    description: "The 10th Encinitas Holiday Parade recap: photos and the City of Encinitas video. December 5, 2026, on South Coast Highway 101.",
     path: "/parade-2026",
-    image: "/og/parade-2026.jpg",
+    image: "/og/parade-2026-share.jpg",
+    video: "/assets/video/city-of-encinitas/city-of-encinitas-web-vertical-720x1280.mp4",
+    videoWidth: 720,
+    videoHeight: 1280,
   },
   "/404": {
     title: "Trail went cold · Encinitas Sasquatch Association",

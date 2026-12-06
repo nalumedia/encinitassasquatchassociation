@@ -481,6 +481,50 @@ def card_parade(kicker: str, photo_path: Path | None, focus: str | None, footer:
     return base
 
 
+def card_parade_recap(photo_path: Path | None, focus: str | None = None) -> Image.Image:
+    """Share card for /parade-2026 — recap photos + City of Encinitas video."""
+    base = camo_backdrop()
+    draw_string_lights(base)
+    if photo_path and Path(photo_path).exists():
+        inset_w, inset_h = 480, 480
+        photo = open_cover(Path(photo_path), inset_w, inset_h, focus)
+        photo = ImageEnhance.Color(photo).enhance(1.12)
+        paste_rounded(base, photo, (1200 - inset_w - 48, 86), radius=28, outline=(255, 42, 157, 220), outline_w=6)
+        frame = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        fd = ImageDraw.Draw(frame)
+        x0, y0 = 1200 - inset_w - 48, 86
+        fd.rounded_rectangle(
+            (x0 + 6, y0 + 6, x0 + inset_w - 7, y0 + inset_h - 7),
+            radius=22,
+            outline=(242, 184, 75, 200),
+            width=2,
+        )
+        base.alpha_composite(frame)
+
+    add_logo(base, (36, 86), 100)
+    d = ImageDraw.Draw(base)
+    d.text((156, 116), "RECAP  ·  ENCINITAS SASQUATCH ASSOCIATION", font=font(FONT_MONO, 16), fill=SUN)
+
+    headline_font = font(FONT_DISPLAY, 72)
+    y = 168
+    draw_shadow_text(base, (44, y), "10th Encinitas", headline_font, PAPER, shadow=(0, 0, 0, 200), offset=(3, 4))
+    y += 82
+    glitter_font = font(FONT_DISPLAY, 70)
+    draw_glitter_text(base, (44, y), "Holiday Parade", glitter_font)
+    y += 96
+    date_font = font(FONT_DISPLAY, 40)
+    draw_shadow_text(base, (48, y), "The recap", date_font, SUN, shadow=(0, 0, 0, 180), offset=(2, 3))
+    y += 58
+    phrase_f = font(FONT_MONO, 18)
+    d = ImageDraw.Draw(base)
+    d.text((52, y), "PHOTOS AND THE CITY OF ENCINITAS VIDEO", font=phrase_f, fill=PINK)
+    ff = font_body(22, 600)
+    d.text((52, y + 34), "December 5, 2026  ·  South Coast Highway 101", font=ff, fill=PAPER)
+
+    draw_footprints(base, y=548, tint=PINK, count=5)
+    return base
+
+
 def card_events_mosaic(photos: list[tuple[Path, str | None]], kicker: str, title: str, sub: str) -> Image.Image:
     base = Image.new("RGBA", (W, H), INK)
     # left panel
@@ -740,6 +784,18 @@ def main() -> int:
         card_parade("RSVP  ·  Encinitas Sasquatch Association", parade_photo, parade_focus, "5:30 p.m. step-off  ·  South Coast Hwy 101  ·  D St. to J St."),
         OUT / "rsvp-holiday-parade-2026.png",
     )
+
+    recap_photo = PUBLIC / "images/events/holiday-parade-2026-recap/hero.jpg"
+    if not recap_photo.exists():
+        recap_photo = PUBLIC / "og" / "parade-2026.jpg"
+    recap = card_parade_recap(recap_photo, "50% 42%")
+    recap_dest = OUT / "parade-2026-share.jpg"
+    rgb = Image.new("RGB", recap.size, (23, 21, 19))
+    rgba = recap.convert("RGBA")
+    rgb.paste(rgba, mask=rgba.split()[-1])
+    recap_dest.parent.mkdir(parents=True, exist_ok=True)
+    rgb.save(recap_dest, format="JPEG", quality=86, optimize=True, progressive=True)
+    print(f"  {recap_dest.relative_to(ROOT)}  ({recap_dest.stat().st_size // 1024} KB)")
 
     # One card per remaining event
     for ev in events:

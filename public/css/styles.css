@@ -1880,3 +1880,144 @@ body.is-recap .join-band p { color: #fde3dc; }
   .hero-slideshow .hero-slide { transition: none; }
   .hero-dot.is-active { transform: none; }
 }
+
+
+/* City of Encinitas film */
+.coe-band {
+  background: #171513;
+  color: var(--paper);
+  padding: 64px 0 72px;
+  scroll-margin-top: 92px;
+}
+.coe-band-recap {
+  background: transparent;
+  padding: 24px 0 40px;
+}
+.coe-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  gap: 48px 56px;
+  align-items: center;
+}
+.coe-copy .eyebrow {
+  color: var(--sun);
+  margin-bottom: 8px;
+}
+.coe-copy h2 {
+  color: var(--paper);
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  margin: 0 0 16px;
+}
+.coe-copy p {
+  color: rgba(247, 241, 230, 0.88);
+  font-size: 1.12rem;
+  max-width: 34em;
+  margin: 0 0 24px;
+}
+.coe-player {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid #FF2A9D;
+  box-shadow: 0 0 0 6px rgba(255, 42, 157, 0.16), 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+.coe-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  vertical-align: middle;
+}
+.coe-play {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(23, 21, 19, 0.28);
+  color: var(--paper);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.coe-play:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: -8px;
+}
+.coe-play-icon {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 6px rgba(242, 184, 75, 0.28);
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.coe-play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 14px 0 14px 24px;
+  border-color: transparent transparent transparent #171513;
+  transform: translate(-50%, -50%);
+}
+.coe-play:hover .coe-play-icon,
+.coe-play:focus-visible .coe-play-icon {
+  transform: scale(1.06);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 8px rgba(242, 184, 75, 0.36);
+}
+.coe-play-label {
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+.coe-player.is-playing .coe-play {
+  opacity: 0;
+  pointer-events: none;
+}
+.coe-player.has-started:not(.is-playing) .coe-play {
+  background: transparent;
+  pointer-events: none;
+}
+.coe-player.has-started:not(.is-playing) .coe-play-icon,
+.coe-player.has-started:not(.is-playing) .coe-play-label {
+  pointer-events: auto;
+}
+.tl-watch {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--coral);
+}
+@media (max-width: 800px) {
+  .coe-band { padding: 48px 0 56px; }
+  .coe-wrap {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+    text-align: center;
+  }
+  .coe-copy p { margin-left: auto; margin-right: auto; }
+  .coe-player { max-width: min(100%, 360px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coe-play-icon { transition: none; }
+}
