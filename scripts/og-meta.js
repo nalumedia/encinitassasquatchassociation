@@ -146,7 +146,7 @@ function findEvent(events, slug) {
 
 function eventImage(ev) {
   if (!ev) return "/og/default.png";
-  if (ev.slug === "holiday-parade-2026") return "/og/events/holiday-parade-2026.png";
+  if (ev.slug === "holiday-parade-2026") return "/og/parade-2026-share.jpg";
   return `/og/events/${ev.slug}.png`;
 }
 
@@ -156,6 +156,17 @@ function rsvpImage(ev) {
 }
 
 function metaForEvent(ev) {
+  if (ev.slug === "holiday-parade-2026") {
+    return {
+      title: "10th Holiday Parade recap · Encinitas Sasquatch Association",
+      description: "The 10th Encinitas Holiday Parade recap: photos and the City of Encinitas video. December 5, 2026, on South Coast Highway 101.",
+      path: `/events/${ev.slug}`,
+      image: "/og/parade-2026-share.jpg",
+      video: "/assets/video/city-of-encinitas/city-of-encinitas-web-vertical-720x1280.mp4",
+      videoWidth: 720,
+      videoHeight: 1280,
+    };
+  }
   return {
     title: `${ev.name} · Encinitas Sasquatch Association`,
     description: ev.summary || ev.subhead || ev.name,
