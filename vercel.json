@@ -1,20 +1,6 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/event/:slug",
-      "destination": "/event.html"
-    },
-    {
-      "source": "/events/:slug",
-      "destination": "/event.html"
-    },
-    {
-      "source": "/rsvp/:slug",
-      "destination": "/rsvp.html"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)\\.html",
