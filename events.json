@@ -2972,10 +2972,11 @@
         "Parade night recap, Dec 5–6, 2026"
       ],
       "album": "Holiday Parade 2026",
-      "heroImage": null,
-      "heroThumb": null,
-      "heroFocus": null,
-      "images": []
+      "heroImage": "images/events/holiday-parade-2026-recap/hero.jpg",
+      "heroThumb": "images/events/holiday-parade-2026-recap/thumbs/01.jpg",
+      "heroFocus": "50% 45%",
+      "images": [],
+      "recapPath": "/parade-2026"
     }
   ],
   "omitted": [

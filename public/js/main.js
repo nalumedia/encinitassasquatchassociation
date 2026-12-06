@@ -8,10 +8,13 @@
     { href: "/shop", label: "Shop", pages: ["shop"] },
   ];
 
+  const IG_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9A4.5 4.5 0 0 1 16.5 21h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM17.4 6.2a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 8.2A3.8 3.8 0 1 1 12 15.8 3.8 3.8 0 0 1 12 8.2zm0 1.8A2 2 0 1 0 12 14a2 2 0 0 0 0-4z"/></svg>`;
+
   function headerHtml() {
     const links = navItems.map((item) => {
       const current = item.pages.includes(page) ? ' aria-current="page"' : "";
-      return `<a href="${item.href}"${current}>${item.label}</a>`;
+      const upcoming = item.href === "/upcoming" ? ' class="nav-upcoming" hidden' : "";
+      return `<a href="${item.href}"${upcoming}${current}>${item.label}</a>`;
     }).join("");
     const joinCurrent = page === "join" ? ' aria-current="page"' : "";
     return `<header class="site-header">
@@ -26,6 +29,10 @@
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
         <nav class="nav" id="site-nav">
           ${links}
+          <a class="nav-follow" href="https://www.instagram.com/encinitassasquatchassociation/" target="_blank" rel="noopener" aria-label="Follow us on Instagram (opens in a new tab)">
+            ${IG_ICON}
+            <span>Follow Us</span>
+          </a>
           <a class="nav-cta" href="/join"${joinCurrent}>Join the search</a>
         </nav>
       </div>
@@ -43,7 +50,7 @@
         <div>
           <div class="eyebrow" style="color:var(--sun);">Explore</div>
           <p><a href="/events">Event history</a><br>
-          <a href="/upcoming">Upcoming events</a><br>
+          <span class="footer-upcoming" hidden><a href="/upcoming">Upcoming events</a><br></span>
           <a href="/parade-2026">Parade 2026 recap</a><br>
           <a href="/about">About</a><br>
           <a href="/shop">Shop</a><br>
@@ -174,23 +181,36 @@
     }
   } catch (_) {}
 
-  // Home, upcoming, events, event pages hydrate if mounts exist
+  function syncUpcomingNav(events) {
+    const hasUpcoming = !!(window.ESA && ESA.upcoming(events || []).length);
+    document.querySelectorAll(".nav-upcoming, .footer-upcoming").forEach((el) => {
+      el.hidden = !hasUpcoming;
+    });
+  }
+
+  // Load events on every page so the Upcoming nav item can appear when needed.
+  // Home, upcoming, events, and event pages also hydrate their mounts.
   if (window.ESA && typeof ESA.loadEvents === "function") {
-    if (document.getElementById("upcoming-spotlight") ||
-        document.getElementById("timeline-teaser") ||
-        document.getElementById("timeline") ||
-        document.getElementById("upcoming-list") ||
-        document.getElementById("event-page") ||
-        document.getElementById("eventSlug")) {
-      ESA.loadEvents().then(hydrate).catch((err) => {
-        console.error(err);
-        const mounts = ["upcoming-spotlight", "timeline-teaser", "timeline", "upcoming-list", "event-page"];
-        mounts.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.innerHTML = `<p class="note">The trail map didn’t load. Try refreshing, or come back in a moment.</p>`;
-        });
+    const shouldHydrate = !!(
+      document.getElementById("upcoming-spotlight") ||
+      document.getElementById("timeline-teaser") ||
+      document.getElementById("timeline") ||
+      document.getElementById("upcoming-list") ||
+      document.getElementById("event-page") ||
+      document.getElementById("eventSlug")
+    );
+    ESA.loadEvents().then((data) => {
+      syncUpcomingNav(data.events);
+      if (shouldHydrate) hydrate(data);
+    }).catch((err) => {
+      console.error(err);
+      if (!shouldHydrate) return;
+      const mounts = ["upcoming-spotlight", "timeline-teaser", "timeline", "upcoming-list", "event-page"];
+      mounts.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = `<p class="note">The trail map didn’t load. Try refreshing, or come back in a moment.</p>`;
       });
-    }
+    });
   }
 
 
@@ -237,23 +257,49 @@
     const next = ESA.upcoming(events)[0];
     const spotlight = document.getElementById("upcoming-spotlight");
     if (spotlight) {
+      const section = spotlight.closest("section.spotlight") || spotlight.parentElement;
       if (!next) {
-        spotlight.innerHTML = `<div class="spotlight-copy"><p class="eyebrow">Upcoming</p><h2>The woods are quiet — for now.</h2><p>No dated upcoming events are on the trail just now. Wander the history in the meantime.</p><a class="btn btn-sun" href="/events">Read the history</a></div>`;
+        const last = ESA.past(events)[0];
+        if (last) {
+          const photo = last.heroImage || last.heroThumb || (last.images && last.images[0] && (last.images[0].thumb || last.images[0].src));
+          const recapHref = last.recapPath || ESA.eventPath(last);
+          const recapLabel = last.recapPath ? "See the parade recap" : "See the event";
+          const blurb = last.subhead
+            ? last.subhead
+            : (last.summary || "");
+          const img = photo
+            ? `<img src="${ESA.escapeHtml(ESA.imageUrl(photo))}" alt="${ESA.escapeHtml(last.name)}" width="600" height="600" style="${ESA.focusStyle(last)}">`
+            : "";
+          section.innerHTML = `
+            <aside class="recap-banner thanks-banner">
+              ${img}
+              <div class="recap-banner-copy">
+                <p class="pk-kicker">Thanks for coming out · ${ESA.escapeHtml(ESA.formatDate(last, { month: "short", day: "numeric", year: "numeric" }))}</p>
+                <h2>${ESA.escapeHtml(last.name)}</h2>
+                <p>${ESA.escapeHtml(blurb)}</p>
+                <a class="btn btn-sun" href="${ESA.escapeHtml(recapHref)}">${recapLabel}</a>
+              </div>
+            </aside>`;
+        } else {
+          spotlight.innerHTML = `<div class="spotlight-copy"><p class="eyebrow">Upcoming</p><h2>The woods are quiet — for now.</h2><p>No dated upcoming events are on the trail just now. Wander the history in the meantime.</p><a class="btn btn-sun" href="/events">Read the history</a></div>`;
+        }
       } else {
         const img = paradePanel(next);
-        spotlight.innerHTML = `
-          <div class="spotlight-copy">
-            <p class="eyebrow">Next up · ${ESA.escapeHtml(next.type)}</p>
-            <h2>${ESA.escapeHtml(next.name)}</h2>
-            ${isParade2026(next) && window.ESA_FESTIVE ? window.ESA_FESTIVE.whenWhereHtml({ compact: true }) : `<p class="meta" style="color:var(--sun);">${ESA.escapeHtml(ESA.formatDate(next))}${next.location ? " · " + ESA.escapeHtml(next.location) : ""}</p>`}
-            <p>${ESA.escapeHtml(next.summary)}</p>
-            <p class="rsvp-count" data-rsvp-count="${ESA.escapeHtml(next.slug)}" hidden></p>
-            <div class="btn-row">
-              <a class="btn btn-sun" href="${ESA.eventPath(next)}">Get the details</a>
-              <a class="btn btn-ghost" href="${ESA.rsvpPath(next)}" style="border-color:var(--paper);color:var(--paper) !important;">RSVP / volunteer</a>
+        section.innerHTML = `
+          <div class="spotlight-card" id="upcoming-spotlight">
+            <div class="spotlight-copy">
+              <p class="eyebrow">Next up · ${ESA.escapeHtml(next.type)}</p>
+              <h2>${ESA.escapeHtml(next.name)}</h2>
+              ${isParade2026(next) && window.ESA_FESTIVE ? window.ESA_FESTIVE.whenWhereHtml({ compact: true }) : `<p class="meta" style="color:var(--sun);">${ESA.escapeHtml(ESA.formatDate(next))}${next.location ? " · " + ESA.escapeHtml(next.location) : ""}</p>`}
+              <p>${ESA.escapeHtml(next.summary)}</p>
+              <p class="rsvp-count" data-rsvp-count="${ESA.escapeHtml(next.slug)}" hidden></p>
+              <div class="btn-row">
+                <a class="btn btn-sun" href="${ESA.eventPath(next)}">Get the details</a>
+                <a class="btn btn-ghost" href="${ESA.rsvpPath(next)}" style="border-color:var(--paper);color:var(--paper) !important;">RSVP / volunteer</a>
+              </div>
             </div>
-          </div>
-          ${img}`;
+            ${img}
+          </div>`;
       }
     }
 
@@ -311,7 +357,7 @@
         const list = events
           .filter((e) => type === "All" || !type || e.type === type)
           .slice()
-          .sort((a, b) => a.sortMs - b.sortMs);
+          .sort((a, b) => b.sortMs - a.sortMs);
         timeline.innerHTML = list.map((ev) => {
           const thumb = ESA.cardThumb(ev);
           const href = ESA.eventPath(ev);

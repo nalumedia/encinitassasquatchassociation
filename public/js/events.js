@@ -5,14 +5,14 @@
 
   function loadEvents() {
     if (global.__esaEventsPromise) return global.__esaEventsPromise;
-    global.__esaEventsPromise = fetch("/events.json?v=20261117d", { cache: "no-store" })
+    global.__esaEventsPromise = fetch("/events.json?v=20261206b", { cache: "no-store" })
       .then((r) => {
         if (!r.ok) throw new Error("Could not load events.json");
         return r.json();
       })
       .then((data) => {
         const list = (data.events || []).map(normalize);
-        list.sort((a, b) => a.sortMs - b.sortMs);
+        list.sort((a, b) => b.sortMs - a.sortMs);
         return { timezone: data.timezone || TZ, events: list, updated: data.updated };
       });
     return global.__esaEventsPromise;

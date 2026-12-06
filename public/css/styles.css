@@ -164,6 +164,16 @@ p:last-child { margin-bottom: 0; }
   text-decoration: none !important;
 }
 .nav-cta:hover { background: var(--sea-deep) !important; }
+.nav-follow {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+}
+.nav-follow svg { width: 1.1em; height: 1.1em; flex-shrink: 0; display: block; }
+.nav-follow:hover { color: var(--sea-deep); }
+@media (max-width: 900px) {
+  .nav-follow { padding: 4px 0; }
+}
+
 .nav-toggle {
   display: none; background: transparent; border: 1px solid var(--line); border-radius: 10px;
   width: 44px; height: 44px; cursor: pointer; position: relative;
