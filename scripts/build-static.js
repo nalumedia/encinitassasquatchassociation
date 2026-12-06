@@ -46,13 +46,21 @@ for (const [route, meta] of Object.entries(STATIC)) {
   fs.writeFileSync(dest, html);
 }
 
+// With cleanUrls + trailingSlash:false, /events/:slug is served from
+// events/:slug.html (not events/:slug/index.html). Vercel checks the
+// filesystem before rewrites, so unknown slugs still fall through to
+// the /events/:slug → /event.html rewrite in vercel.json. Same for
+// /event/:slug and /rsvp/:slug.
 for (const ev of events.events || []) {
   if (!ev.slug) continue;
-  writeHtml(path.join(DIST, "events", ev.slug, "index.html"), applyOg(eventHtml, metaForEvent(ev)));
-  writeHtml(path.join(DIST, "rsvp", ev.slug, "index.html"), applyOg(rsvpHtml, metaForRsvp(ev)));
+  const eventPage = applyOg(eventHtml, metaForEvent(ev));
+  const rsvpPage = applyOg(rsvpHtml, metaForRsvp(ev));
+  writeHtml(path.join(DIST, "events", `${ev.slug}.html`), eventPage);
+  writeHtml(path.join(DIST, "event", `${ev.slug}.html`), eventPage);
+  writeHtml(path.join(DIST, "rsvp", `${ev.slug}.html`), rsvpPage);
 }
 writeHtml(
-  path.join(DIST, "rsvp", "general", "index.html"),
+  path.join(DIST, "rsvp", "general.html"),
   applyOg(rsvpHtml, { ...STATIC["/rsvp"], path: "/rsvp/general" })
 );
 
